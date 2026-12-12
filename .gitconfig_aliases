@@ -1,0 +1,18 @@
+[alias]
+	aa = add -A
+	alias = "!f() { a=\"$1\"; shift; \
+		git config --global alias.\"$a\" \"$*\"; }; f"
+	aliases = !git config --list | grep ^alias\\. | cut -c 7- | grep -Ei --color \"$1\" "#"
+	d = diff
+	del = !git branch -d $1
+	discard = clean -f
+	dog = ladog
+	dogs = ladogs
+	ladog = log --all --decorate --oneline --graph
+	ladogs = log --all --decorate --oneline --graph --stat
+	m = !git merge $1 
+	s = status
+	stashed = diff --cached
+	tree = log --graph --decorate --abbrev-commit
+	qsave = stash push -a
+	qload = stash pop
